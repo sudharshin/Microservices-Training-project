@@ -1,0 +1,22 @@
+<div (click)="onClick()">
+<input type="checkbox">Terms and condition
+</div>
+<div  *ngIf="isChecked">
+<button type="submit" >Submit</button>
+</div>
+
+<div *ngIf="isInputbox">
+    <input type="text"  value="sudharshini">
+</div>
+<div>
+    <button type="submit" (click)="show()">show</button>
+    <button type="submit" (click)="hide()">Hide</button>
+</div>
+<input type-="text" [(ngModel)]="inputbox1"><input type-="text" [(ngModel)]="inputbox2">
+@if(inputbox1==inputbox2)
+{
+    <h4>equal</h4>
+}
+@else {
+    <h4>not equal</h4>
+}

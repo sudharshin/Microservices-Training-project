@@ -1,0 +1,33 @@
+<div class="table">
+    <thead>
+    <th>emp name</th>
+    <th>emp age</th>
+    <th>emp email</th>
+    </thead>
+    <tbody  *ngFor="let emp of emploObj">
+    <tr>
+        <td>{{emp.empname}}</td>
+        <td>{{emp.empage}}</td>
+        <td>{{emp.empemail}}</td>
+    </tr>
+    </tbody>
+</div>
+
+
+<div class="table">
+    <thead>
+    <th>emp name</th>
+    <th>emp age</th>
+    <th>emp email</th>
+    </thead>
+    <tbody>
+   @for(emp of emploObj;track emp)
+   {
+    <tr>
+        <td>{{emp.empname}}</td>
+        <td>{{emp.empage}}</td>
+        <td>{{emp.empemail}}</td>
+    </tr>
+    }
+    </tbody>
+</div>

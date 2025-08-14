@@ -1,0 +1,32 @@
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1976d2;
+    padding: 15px 30px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 500;
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+  
+  nav a:hover {
+    color: #ffeb3b;
+    border-bottom: 2px solid #ffeb3b;
+  }
+  
+  
+  
+  
+  nav div {
+    display: flex;
+    gap: 15px;
+  }
+  

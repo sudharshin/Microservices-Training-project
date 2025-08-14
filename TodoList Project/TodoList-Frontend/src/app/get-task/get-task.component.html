@@ -1,0 +1,22 @@
+<div class="task-container">
+    <h2>All Tasks</h2>
+    <p class="status-message">{{ message }}</p>
+  
+    <div *ngIf="tasks.length > 0; else noTasks">
+      <div *ngFor="let task of tasks" class="task-card">
+        <h3>{{ task.taskName }}</h3>
+        <p><strong>Description:</strong> {{ task.description }}</p>
+        <p><strong>Progress:</strong> {{ task.progress }}</p>
+  
+        <div class="actions">
+          <button class="update-btn" (click)="updateTask(task.id)">Update</button>
+          <button class="delete-btn" (click)="deleteTask(task.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  
+    <ng-template #noTasks>
+      <p>No tasks found. 🫤</p>
+    </ng-template>
+  </div>
+  

@@ -1,0 +1,25 @@
+<!--sharing data-->
+<h3>UserData from SharedDataService</h3>
+<h6>{{this.dummyData.name}}</h6>
+<h6>{{this.dummyData.age}}</h6>
+<h6>{{this.dummyData.profession}}</h6>
+
+<!--sharing business logic-->
+<h2>sharing business logic</h2>
+@if(isEligible)
+{
+    <ul>
+        <li>{{this.dummyData.name}} is eligible for premium subscription</li>
+    </ul>
+}
+@else {
+    <div>you are not eligible for premium subscription</div>
+}
+
+<!--interactiob with api-->
+<h3>interaction with API</h3>
+<ul *ngFor="let data of apiData">
+    <li>ID:{{data.id}}</li>
+    <li>Name:{{data.name}}</li>
+    <li>Email:{{data.email}}</li>
+</ul>

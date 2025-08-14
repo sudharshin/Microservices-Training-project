@@ -1,0 +1,28 @@
+{
+  "Users": [
+    {
+      "id": 1,
+      "name": "Saranya",
+      "username": "sasa",
+      "email": "saranya@gmail.com"
+    },
+    {
+      "id": 2,
+      "name": "Sudharshini",
+      "username": "sudha",
+      "email": "sudha@gmail.com"
+    },
+    {
+      "id": 3,
+      "name": "Sarvesh",
+      "username": "sarvesh",
+      "email": "sarvesh@gmail.com"
+    },
+    {
+      "name": "sarveh",
+      "username": "saro",
+      "email": "saro@gmail.com",
+      "id": 4
+    }
+  ]
+}

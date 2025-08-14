@@ -1,0 +1,67 @@
+<div class="container">
+    <!--ngform-creates form group(collection of form control)  1 form ocntrol->1 form field to connect these fields to components using ngModel and should include namee attribute-->
+    <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+        <pre>Value:{{userForm.value | json}}</pre>
+        <pre>Valid:{{userForm.valid}}</pre>
+        <pre>Invalid:{{userForm.invalid}}</pre>
+        <pre>touched:{{userForm.touched}}</pre>
+        <pre>untouched:{{userForm.untouched}}</pre>
+        <pre>submitted:{{userForm.submitted}}</pre>
+        <h2 class="text-center m-2">user information</h2>
+    <div class="form-group m-2">
+        <label>First Name</label>
+        <input type="text" class="form-control" placeholder="enter first name" [(ngModel)]="userObject.firstName" name="firstName" #fname="ngModel" minlength="5" required>
+    </div>
+    @if(fname?.dirty || fname?.touched)
+    {
+        @if(fname?.errors?.['required'])
+        {
+            <small>firstname is required</small>
+        }
+        @if(fname?.errors?.['minlength'])
+        {
+            <small>firstname should have minimum of 5 chars</small>
+        }
+    }
+    <div class="form-group m-2">
+        <label>Last Name</label>
+        <input type="text" class="form-control" placeholder="enter last name" [(ngModel)]="userObject.lastName" #lname="ngModel" name="lastName" maxlength="15" pattern="^[a-zA-Z]+$">
+    </div>
+    @if(lname?.dirty || lname?.touched)
+    {
+        @if(lname?.errors?.['pattern'])
+        {
+            <small>match correct pattern</small>
+        }
+    }
+    <div class="form-group m-2">
+        <label>Email</label>
+        <input type="email" class="form-control" placeholder="enter email" [(ngModel)]="userObject.email" #email="ngModel" name="email" required email>
+    </div>
+    @if(email?.dirty || email?.touched)
+    {
+        @if(email?.errors?.['required'])
+        {
+            <small>email is required</small>
+        }
+        @if(email?.errors?.['email'])
+        {
+            <small>email should be correct format</small>
+        }
+    }
+    <div class="form-group m-2">
+        <label>Password</label>
+        <input type="password" class="form-control" placeholder="enter password" [(ngModel)]="userObject.pass" name="pass">
+    </div>
+    <div class="form-check m-2">
+        <label>Check me out</label>
+        <input type="checkbox" class="form-check-input" name="isCheck" [(ngModel)]="userObject.isCheck">
+    </div>
+    <div>
+        <button class="btn btn-success" [disabled]="userForm.invalid">Submit</button>
+        <button class="btn btn-primary" (click)="setValues(userForm)">Set Values</button>
+        <button class="btn btn-danger" (click)="patchValues(userForm)">Patch values</button>
+        <button class="btn btn-warning" (click)="resetValues(userForm)">Reset</button>
+    </div>
+    </form>
+</div>

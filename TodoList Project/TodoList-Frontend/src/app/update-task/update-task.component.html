@@ -1,0 +1,21 @@
+<div class="form-container">
+    <form [formGroup]="editTaskForm" (ngSubmit)="handleSubmit()">
+      <h2>Edit Task</h2>
+      <p class="message" *ngIf="message">{{ message }}</p>
+  
+      <label for="taskName">Task Name</label>
+      <input formControlName="taskName" type="text" placeholder="Task Name" id="taskName" />
+  
+      <label for="description">Description</label>
+      <textarea formControlName="description" placeholder="Task Description" id="description"></textarea>
+  
+      <label for="progress">Progress</label>
+      <select formControlName="progress" id="progress">
+        <option value="">Select Progress</option>
+        <option *ngFor="let option of progressOptions" [value]="option">{{ option }}</option>
+      </select>
+  
+      <button type="submit">Update Task</button>
+    </form>
+  </div>
+  

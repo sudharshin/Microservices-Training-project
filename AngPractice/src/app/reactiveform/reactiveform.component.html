@@ -1,0 +1,95 @@
+<div class="container">
+    <!--ngform-creates form group(collection of form control)  1 form ocntrol->1 form field to connect these fields to components using ngModel and should include namee attribute-->
+    <form [formGroup]="reactiveForm" (ngSubmit)="onSubmit()">
+        <h2>Reactive Forms</h2>
+    <div class="form-group m-2">
+        <label>First Name</label>
+        <input type="text" class="form-control" placeholder="enter first name" formControlName="firstname">
+        @if((reactiveForm.controls['firstname']?.dirty || reactiveForm.controls['firstname']?.touched))
+        {
+            @if(reactiveForm.controls['firstname']?.errors?.['required'])
+            {
+                <small>firstname is required</small>
+            }
+            @if(reactiveForm.controls['firstname']?.errors?.['pattern'])
+            {
+                <small>firstname should match format</small>
+            }
+        }
+
+    </div>
+    <div class="form-group m-2">
+        <label>Last Name</label>
+        <input type="text" class="form-control" placeholder="enter last name" formControlName="lastname">
+    </div>
+    @if((reactiveForm.controls['lastname']?.dirty || reactiveForm.controls['lastname']?.touched))
+    {
+        @if(reactiveForm.controls['lastname']?.errors?.['required'])
+        {
+            <small>lastname is required</small>
+        }
+        @if(reactiveForm.controls['lastname']?.errors?.['minlength'])
+        {
+            <small>lastname should match minlength</small>
+        }
+    }
+    <div class="form-group m-2">
+        <label>Email</label>
+        <input type="email" class="form-control" placeholder="enter email" formControlName="email">
+    </div>
+    @if((reactiveForm.controls['email']?.dirty || reactiveForm.controls['email']?.touched))
+    {
+        @if(reactiveForm.controls['email']?.errors?.['required'])
+        {
+            <small>email is required</small>
+        }
+        @if(reactiveForm.controls['email']?.errors?.['email'])
+        {
+            <small>email should match format</small>
+        }
+    }
+    <div class="form-group m-2">
+        <label>Password</label>
+        <input type="password" class="form-control" placeholder="enter password" formControlName="password">
+    </div>
+    <div class="form-check m-2">
+        <label>Check me out</label>
+        <input type="checkbox" class="form-check-input" formControlName="isChecked">
+    </div>
+    
+    <div class="form-group m-2" formArrayName="skills">
+       <button class="btn btn-primary" (click)="addSkill()">Add skills</button>
+       <div *ngFor="let skill of skills.controls;let i=index">
+        <div [formGroupName]="i">
+            {{i+1}} skill name:  <input type="text" placeholder="enter skill" formControlName="skill">
+            <button (click)="delSkill(i)">Delete</button>
+        </div>
+       </div>
+     
+    </div>
+
+    <div formGroupName="address">
+        <h3>Address</h3>
+        <div class="form-group m-2">
+            <label>City</label>
+            <input type="text" class="form-control" placeholder="enter city" formControlName="city">
+        </div>
+        <div class="form-group m-2">
+            <label>Street</label>
+            <input type="text" class="form-control" placeholder="enter street" formControlName="street">
+        </div>
+        <div class="form-group m-2">
+            <label>Pincode</label>
+            <input type="text" class="form-control" placeholder="enter pincode" formControlName="pincode">
+        </div>
+
+    </div>
+
+    <div>
+        <button class="btn btn-success" type="submit" [disabled]="reactiveForm.invalid">Submit</button>
+        <button class="btn btn-primary" (click)="setAllValues()">Set Values</button>
+        <button class="btn btn-danger" (click)="setPartialValues()">Patch values</button>
+        <button class="btn btn-warning" (click)="resetForm()">Reset</button>
+    </div>
+    </form>
+</div>
